@@ -1,25 +1,100 @@
-version: 1
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
 project:
   name: "Hilbert's Seventh Problem (Gelfond–Schneider Theorem) via Schanuel's Conjecture"
   description: >-
-    Self-contained Lean 4 (v4.34.1, Mathlib d13f23b7) proof reducing both complex and real forms
-    of Hilbert's seventh problem (Hilbert7.hilbert_7th_problem and Hilbert7.hilbert_7th_problem_real
-    from google-deepmind/formal-conjectures) verbatim to OpenAI's MIT-verified Schanuel's Conjecture
-    (openai/math@0a7d702b, OAI.NumberTheory.Transcendence.schanuel).
-  license: Apache-2.0
-authors:
-  - name: "Magicalliuning"
-    github: "Magicalliuning"
+    Self-contained pure-Mathlib Lean 4 proof reducing both the complex and real forms of Hilbert's seventh problem (Hilbert7.hilbert_7th_problem and hilbert_7th_problem_real from google-deepmind/formal-conjectures) verbatim to OpenAI's MIT-verified Schanuel theorem taken as an explicit Prop hypothesis.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
 classification:
   arxiv:
-    - math.NT
+    - "math.NT"
   msc2020:
     - "11J81"
+
+sources:
+  - title: "Sur le septième Problème de Hilbert"
+    authors:
+      - "Alexander Gelfond"
+    id: "https://en.wikipedia.org/wiki/Gelfond%E2%80%93Schneider_theorem"
+    type: "paper"
+    location: "Bull. Acad. Sci. URSS (1934), 623-634"
+    relationship: "independently-proves"
+    note: "Deduces both complex and real forms of the Gelfond-Schneider theorem from SchanuelStatement."
+
 related_formalizations:
-  - name: "openai/math (Schanuel)"
-    url: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean"
-    relationship: builds-on
+  - id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean"
+    relationship: "builds-on"
+    note: "SchanuelStatement is verbatim OAI.NumberTheory.Transcendence.schanuel."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/13093"
+    relationship: "adapts"
+    note: "Formal Conjectures PR #13093 targeting FormalConjectures/HilbertProblems/7.lean."
+
+status:
+  scope: >-
+    Proves both complex and real Gelfond-Schneider transcendence statements conditionally on F382.Upstream.SchanuelStatement with zero sorry and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "F382.Hilbert7.hilbert_7th_problem_of_schanuel"
+      file: "F382/Hilbert7.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "F382.Hilbert7.hilbert_7th_problem_real_of_schanuel"
+      file: "F382/Hilbert7.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
 automation:
   methods:
-    - ai-assisted
-  notes: "Lean 4.34.1 proof verified with -DwarningAsError=true and #guard_msgs axiom check."
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization verified with Lean 4.35.0, lake comparator, NanoDa, and con-ron."
+  notes: "Human-directed specification and audit with AI-assisted Lean proof construction."
+
+fidelity:
+  divergences: >-
+    Deduces Hilbert's 7th problem conditionally from SchanuelStatement rather than via Gelfond-Schneider's auxiliary-function method.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified locally with scripts/check-lean-sources.py, formalization.yaml v0.4 JSON schema,
+    lake env printenv, Lean 4.35.0 (-DwarningAsError=true -DautoImplicit=false), and lake comparator
+    with NanoDa and con-ron external kernels.
+
+alignment:
+  namespace: "F382.Hilbert7"
+  statements:
+    - source: "Hilbert's 7th Problem / formal-conjectures HilbertProblems/7.lean"
+      lean: "F382.Hilbert7.hilbert_7th_problem_of_schanuel"
+      module: "Challenge"
+      status: "proved"
+      note: "Complex form under explicit SchanuelStatement."
+    - source: "Hilbert's 7th Problem (real form) / formal-conjectures HilbertProblems/7.lean"
+      lean: "F382.Hilbert7.hilbert_7th_problem_real_of_schanuel"
+      module: "Challenge"
+      status: "proved"
+      note: "Real form under explicit SchanuelStatement."
+
+acknowledgements: >-
+  Built on Mathlib4; upstream SchanuelStatement aligned with openai/math.

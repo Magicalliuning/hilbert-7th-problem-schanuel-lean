@@ -1,14 +1,14 @@
 {
-  "name": "hilbert-7th-problem-schanuel-lean",
-  "toolchain": "leanprover/lean4:v4.34.1",
-  "target_module": "Audit",
-  "declarations": [
-    "Audit.hilbert_7th_problem",
-    "Audit.hilbert_7th_problem_real"
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "F382.Hilbert7.hilbert_7th_problem_of_schanuel",
+    "F382.Hilbert7.hilbert_7th_problem_real_of_schanuel"
   ],
-  "allowed_axioms": [
+  "definition_names": [],
+  "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
+    "Quot.sound",
+    "Classical.choice"
   ]
 }
