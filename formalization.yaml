@@ -1,0 +1,25 @@
+version: 1
+project:
+  name: "Hilbert's Seventh Problem (Gelfond–Schneider Theorem) via Schanuel's Conjecture"
+  description: >-
+    Self-contained Lean 4 (v4.34.1, Mathlib d13f23b7) proof reducing both complex and real forms
+    of Hilbert's seventh problem (Hilbert7.hilbert_7th_problem and Hilbert7.hilbert_7th_problem_real
+    from google-deepmind/formal-conjectures) verbatim to OpenAI's MIT-verified Schanuel's Conjecture
+    (openai/math@0a7d702b, OAI.NumberTheory.Transcendence.schanuel).
+  license: Apache-2.0
+authors:
+  - name: "Magicalliuning"
+    github: "Magicalliuning"
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - "11J81"
+related_formalizations:
+  - name: "openai/math (Schanuel)"
+    url: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean"
+    relationship: builds-on
+automation:
+  methods:
+    - ai-assisted
+  notes: "Lean 4.34.1 proof verified with -DwarningAsError=true and #guard_msgs axiom check."
